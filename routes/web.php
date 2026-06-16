@@ -23,8 +23,8 @@ Route::get('/', function () {
 */
 
 Route::post('/proseslogin', function () {
-    return 'LOGIN TEST';
-})->name('proseslogin');
+    dd('ROUTE MASUK');
+});
 
 /*
 |--------------------------------------------------------------------------
