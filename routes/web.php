@@ -22,10 +22,8 @@ Route::get('/', function () {
 |--------------------------------------------------------------------------
 */
 
-Route::post('/proseslogin', function () {
-    dd('ROUTE MASUK');
-});
-
+Route::post('/proseslogin', [AuthController::class, 'proseslogin'])
+    ->name('proseslogin');
 /*
 |--------------------------------------------------------------------------
 | REDIRECT JIKA BUKA /proseslogin MANUAL
