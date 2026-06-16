@@ -2,9 +2,9 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Auth;
 use Carbon\Carbon;
 use Barryvdh\DomPDF\Facade\Pdf;
 
@@ -12,51 +12,7 @@ class DashboardController extends Controller
 {
     public function index()
     {
-        $hariini = Carbon::now('Asia/Jakarta')->format('Y-m-d');
-        $bulanini = Carbon::now('Asia/Jakarta')->format('m');
-
-        $nik = Auth::guard('karyawan')->user()->nik;
-
-        $presensihariini = DB::table('presensi')
-            ->where('tgl_presensi', $hariini)
-            ->where('nik', $nik)
-            ->first();
-
-        $historibulanini = DB::table('presensi')
-            ->where('nik', $nik)
-            ->whereMonth('tgl_presensi', $bulanini)
-            ->orderBy('tgl_presensi', 'desc')
-            ->get();
-
-        return view('dashboard.dashboard', compact(
-            'presensihariini',
-            'historibulanini'
-        ));
-    }
-
-    public function admin()
-    {
-        $hariini = Carbon::now('Asia/Jakarta')->format('Y-m-d');
-
-        $jumlahkaryawan = DB::table('karyawan')->count();
-
-        $hadirhariini = DB::table('presensi')
-            ->where('tgl_presensi', $hariini)
-            ->count();
-
-        $terlambat = DB::table('presensi')
-            ->where('tgl_presensi', $hariini)
-            ->where('keterangan_in', 'Terlambat')
-            ->count();
-
-        $belumabsen = $jumlahkaryawan - $hadirhariini;
-
-        return view('admin.dashboard', compact(
-            'jumlahkaryawan',
-            'hadirhariini',
-            'terlambat',
-            'belumabsen'
-        ));
+        return "Dashboard OK";
     }
 
     public function karyawan(Request $request)
@@ -83,13 +39,13 @@ class DashboardController extends Controller
     public function storekaryawan(Request $request)
     {
         DB::table('karyawan')->insert([
-            'nik' => $request->nik,
-            'nama_lengkap' => $request->nama_lengkap,
-            'jabatan' => $request->jabatan,
-            'no_hp' => $request->no_hp,
-            'foto' => 'default.png',
-            'password' => bcrypt($request->password),
-            'role' => $request->role
+            'nik'           => $request->nik,
+            'nama_lengkap'  => $request->nama_lengkap,
+            'jabatan'       => $request->jabatan,
+            'no_hp'         => $request->no_hp,
+            'foto'          => 'default.png',
+            'password'      => bcrypt($request->password),
+            'role'          => $request->role
         ]);
 
         return redirect('/admin/karyawan');
@@ -104,7 +60,7 @@ class DashboardController extends Controller
         return view('admin.editkaryawan', compact('karyawan'));
     }
 
-     public function updatekaryawan(Request $request, $nik)
+    public function updatekaryawan(Request $request, $nik)
     {
         $data = [
             'nama_lengkap' => $request->nama_lengkap,
@@ -134,50 +90,51 @@ class DashboardController extends Controller
     }
 
     public function rekap(Request $request)
-{
-    $bulan = $request->bulan ?? date('m');
-    $tahun = $request->tahun ?? date('Y');
+    {
+        $bulan = $request->bulan ?? date('m');
+        $tahun = $request->tahun ?? date('Y');
 
-    $rekap = DB::table('presensi')
-        ->join('karyawan', 'presensi.nik', '=', 'karyawan.nik')
-        ->select(
-            'presensi.*',
-            'karyawan.nama_lengkap',
-            'karyawan.jabatan'
-        )
-        ->whereMonth('tgl_presensi', $bulan)
-        ->whereYear('tgl_presensi', $tahun)
-        ->orderBy('tgl_presensi', 'desc')
-        ->get();
+        $rekap = DB::table('presensi')
+            ->join('karyawan', 'presensi.nik', '=', 'karyawan.nik')
+            ->select(
+                'presensi.*',
+                'karyawan.nama_lengkap',
+                'karyawan.jabatan'
+            )
+            ->whereMonth('tgl_presensi', $bulan)
+            ->whereYear('tgl_presensi', $tahun)
+            ->orderBy('tgl_presensi', 'desc')
+            ->get();
 
-      return view('admin.rekap', compact(
-        'rekap',
-        'bulan',
-        'tahun'
-    ));
-}
-public function exportpdfrekap(Request $request)
-{
-    $bulan = $request->bulan ?? date('m');
-    $tahun = $request->tahun ?? date('Y');
+        return view('admin.rekap', compact(
+            'rekap',
+            'bulan',
+            'tahun'
+        ));
+    }
 
-    $rekap = DB::table('presensi')
-        ->join('karyawan', 'presensi.nik', '=', 'karyawan.nik')
-        ->select(
-            'presensi.*',
-            'karyawan.nama_lengkap',
-            'karyawan.jabatan'
-        )
-        ->whereMonth('tgl_presensi', $bulan)
-        ->whereYear('tgl_presensi', $tahun)
-        ->orderBy('tgl_presensi', 'desc')
-        ->get();
+    public function exportpdfrekap(Request $request)
+    {
+        $bulan = $request->bulan ?? date('m');
+        $tahun = $request->tahun ?? date('Y');
 
-    $pdf = Pdf::loadView(
-        'admin.rekappdf',
-        compact('rekap', 'bulan', 'tahun')
-    )->setPaper('A4', 'portrait');
+        $rekap = DB::table('presensi')
+            ->join('karyawan', 'presensi.nik', '=', 'karyawan.nik')
+            ->select(
+                'presensi.*',
+                'karyawan.nama_lengkap',
+                'karyawan.jabatan'
+            )
+            ->whereMonth('tgl_presensi', $bulan)
+            ->whereYear('tgl_presensi', $tahun)
+            ->orderBy('tgl_presensi', 'desc')
+            ->get();
 
-     return $pdf->download('rekap-absensi.pdf');
-}
+        $pdf = Pdf::loadView(
+            'admin.rekappdf',
+            compact('rekap', 'bulan', 'tahun')
+        )->setPaper('A4', 'portrait');
+
+        return $pdf->download('rekap-absensi.pdf');
+    }
 }

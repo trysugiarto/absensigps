@@ -192,12 +192,20 @@
         @yield('content')
     </div>
 
-    @include('layouts.bottomNav')
+        @include('layouts.bottomNav')
 
     @include('layouts.script')
 
     @stack('myscript')
 
-</body>
+    <script>
+    if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('/sw.js')
+            .then(function () {
+                console.log('Service Worker registered');
+            });
+    }
+    </script>
 
+</body>
 </html>

@@ -2,14 +2,12 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
-use Laravel\Sanctum\HasApiTokens;
 
 class Karyawan extends Authenticatable
 {
-    use HasApiTokens, HasFactory, Notifiable;
+    use Notifiable;
 
     protected $table = 'karyawan';
 
@@ -19,17 +17,20 @@ class Karyawan extends Authenticatable
 
     protected $keyType = 'string';
 
-  protected $fillable = [
-    'nik',
-    'nama_lengkap',
-    'jabatan',
-    'no_hp',
-    'password',
-    'role',
-    'foto',
-];
+    public $timestamps = false;
+
+    protected $fillable = [
+        'nik',
+        'nama_lengkap',
+        'jabatan',
+        'no_hp',
+        'foto',
+        'password',
+        'role'
+    ];
 
     protected $hidden = [
         'password',
+        'remember_token',
     ];
 }

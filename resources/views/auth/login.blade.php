@@ -10,7 +10,6 @@
     <meta name="theme-color" content="#233E86">
 
     <link rel="manifest" href="/manifest.json">
-    <meta name="theme-color" content="#1d4ed8">
 
     <title>E-Absensi</title>
 
@@ -21,161 +20,193 @@
     <link rel="stylesheet" href="{{ asset('assets/css/style.css') }}">
 
     <style>
-        * {
-            box-sizing: border-box;
+        *{
+            box-sizing:border-box;
         }
 
         html,
-        body {
-            margin: 0;
-            padding: 0;
-            width: 100%;
-            min-height: 100vh;
-            overflow-x: hidden;
-            background: #233E86;
-            font-family: Arial, sans-serif;
+        body{
+            margin:0;
+            padding:0;
+            width:100%;
+            min-height:100vh;
+            overflow-x:hidden;
+            background:#233E86;
+            font-family:Arial,sans-serif;
         }
 
-        .login-page {
-            width: 100%;
-            min-height: 100vh;
-            background: #233E86;
-            padding: 35px 22px 25px;
-
-            display: flex;
-            flex-direction: column;
-            align-items: center;
+        body{
+            background:#233E86;
         }
 
-        .login-logo {
-            width: 145px;
-            margin-bottom: 25px;
-            display: block;
-            margin-left: auto;
-            margin-right: auto;
+        .login-page{
+            width:100%;
+            min-height:100vh;
+            background:#233E86;
+
+            display:flex;
+            flex-direction:column;
+            align-items:center;
+            justify-content:center;
+
+            position:relative;
+
+            padding:20px;
         }
 
-        .login-title {
-            color: #ffffff;
-            font-size: 32px;
-            font-weight: 800;
-            margin-bottom: 6px;
-            text-align: center;
-            width: 100%;
+        .login-header{
+            width:100%;
+
+            display:flex;
+            flex-direction:column;
+            align-items:center;
+            justify-content:center;
+
+            text-align:center;
+
+            position:absolute;
+            top:38%;
+            left:50%;
+            transform:translate(-50%, -50%);
         }
 
-        .login-subtitle {
-            color: #ffffff;
-            font-size: 17px;
-            font-weight: 700;
-            margin-bottom: 26px;
-            text-align: center;
-            width: 100%;
+        .login-logo{
+            width:145px;
+            margin-bottom:40px;
         }
 
-        .login-form {
-            width: 100%;
-            max-width: 700px;
+        .login-title{
+            color:#ffffff;
+            font-size:42px;
+            font-weight:800;
+            margin:0;
+            line-height:1.2;
+            margin-bottom:30px;
         }
 
-        .form-group {
-            margin-bottom: 14px;
+        .login-subtitle{
+            color:#ffffff;
+            font-size:20px;
+            font-weight:700;
+            margin-top:8px;
         }
 
-        .input-wrapper {
-            position: relative;
-            width: 100%;
+        .login-form{
+            width:100%;
+            max-width:340px;
+
+            position:absolute;
+            left:50%;
+            top:60%;
+            transform:translateX(-50%);
         }
 
-        .input-icon {
-            position: absolute;
-            left: 16px;
-            top: 50%;
-            transform: translateY(-50%);
-            color: #2563eb;
-            font-size: 23px;
-            z-index: 2;
+        .form-group{
+            margin-bottom:15px;
         }
 
-        .eye-icon {
-            position: absolute;
-            right: 16px;
-            top: 50%;
-            transform: translateY(-50%);
-            color: #2563eb;
-            font-size: 23px;
-            cursor: pointer;
-            z-index: 2;
+        .input-wrapper{
+            position:relative;
+            width:100%;
         }
 
-        .form-control {
-            width: 100%;
-            height: 56px;
-            border-radius: 15px;
-            border: none;
-            font-size: 16px;
-            padding-left: 52px;
-            padding-right: 52px;
-            background: #ffffff;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+        .input-icon{
+            position:absolute;
+            left:16px;
+            top:50%;
+            transform:translateY(-50%);
+            color:#2563eb;
+            font-size:23px;
+            z-index:2;
         }
 
-        .form-control:focus {
-            outline: none;
-            box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.45);
+        .eye-icon{
+            position:absolute;
+            right:16px;
+            top:50%;
+            transform:translateY(-50%);
+            color:#2563eb;
+            font-size:23px;
+            cursor:pointer;
+            z-index:2;
         }
 
-        .forgot {
-            display: block;
-            color: #ffffff;
-            font-size: 14px;
-            margin: 4px 0 14px;
-            text-decoration: underline;
+        .form-control{
+            width:100%;
+            height:50px;
+            border-radius:10px;
+            border:none;
+            font-size:16px;
+            padding-left:52px;
+            padding-right:52px;
+            background:#ffffff;
+
+            box-shadow:0 2px 6px rgba(0,0,0,0.25);
         }
 
-        .btn-login {
-            width: 100%;
-            height: 52px;
-            border: none;
-            border-radius: 14px;
-            background: #F5C000;
-            color: #000000;
-            font-size: 16px;
-            font-weight: 800;
-            box-shadow: 0 3px 7px rgba(0,0,0,0.25);
+        .form-control:focus{
+            outline:none;
+            box-shadow:0 0 0 3px rgba(250,204,21,0.45);
         }
 
-        .btn-login:active {
-            transform: scale(0.98);
+        .forgot{
+            display:block;
+            color:#ffffff;
+            font-size:14px;
+            margin:5px 0 15px;
+            text-decoration:underline;
         }
 
-        .footer-logo {
-            margin-top: auto;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 10px;
-            padding-top: 35px;
+        .btn-login{
+            width:60%;
+            height:40px;
+            border:none;
+            border-radius:8px;
+            background:#F5C000;
+            color:#233E86;
+            font-size:14px;
+            font-weight:800;
+
+            display:block;
+            margin:0 auto; /* membuat tombol center */
+
+            box-shadow:0 3px 7px rgba(0,0,0,0.25);
         }
 
-        .footer-logo img {
-            width: 40px;
-            height: 40px;
-            object-fit: contain;
+        .btn-login:active{
+            transform:scale(0.98);
         }
 
-        .footer-logo span {
-            color: #F5C000;
-            font-size: 13px;
-            font-weight: 800;
-            white-space: nowrap;
+        .footer-logo{
+            position:absolute;
+            bottom:18px;
+            left:50%;
+            transform:translateX(-50%);
+
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            gap:10px;
         }
 
-        .alert {
-            border-radius: 12px;
-            font-size: 14px;
-            width: 100%;
-            max-width: 700px;
+        .footer-logo img{
+            width:40px;
+            height:40px;
+            object-fit:contain;
+        }
+
+        .footer-logo span{
+            color:#F5C000;
+            font-size:14px;
+            font-weight:800;
+            white-space:nowrap;
+        }
+
+        .alert{
+            border-radius:12px;
+            font-size:14px;
+            width:100%;
+            margin-bottom:15px;
         }
     </style>
 </head>
@@ -184,21 +215,21 @@
 
 <div class="login-page">
 
-    <img src="{{ asset('assets/img/login/fingerlocation.png') }}"
-         class="login-logo"
-         alt="Logo Absensi">
+    <div class="login-header">
 
-    <h1 class="login-title">E-Absensi</h1>
+        <img src="/assets/img/login/fingerlocation.png"
+     class="login-logo"
+     alt="Logo">
 
-    <div class="login-subtitle">
-        Silahkan Login
-    </div>
+        <h1 class="login-title">
+            E-Absensi
+        </h1>
 
-    @if(Session::has('warning'))
-        <div class="alert alert-danger">
-            {{ Session::get('warning') }}
+        <div class="login-subtitle">
+            Silahkan Login
         </div>
-    @endif
+
+    </div>
 
     <form action="{{ route('proseslogin') }}"
           method="POST"
@@ -206,7 +237,14 @@
 
         @csrf
 
+        @if(Session::has('warning'))
+            <div class="alert alert-danger">
+                {{ Session::get('warning') }}
+            </div>
+        @endif
+
         <div class="form-group">
+
             <div class="input-wrapper">
 
                 <ion-icon name="person-outline"
@@ -220,9 +258,11 @@
                        required>
 
             </div>
+
         </div>
 
         <div class="form-group">
+
             <div class="input-wrapper">
 
                 <ion-icon name="key-outline"
@@ -241,24 +281,21 @@
                           class="eye-icon"></ion-icon>
 
             </div>
+
         </div>
 
         <a href="#" class="forgot">
             Forgot Password?
         </a>
 
-        <button type="submit" class="btn-login">
+        <button type="submit"
+                class="btn-login">
             Log in
         </button>
 
     </form>
 
-    <div class="footer-logo">
-        <img src="{{ asset('assets/img/login/logo.png') }}" alt="Logo PT">
-
-        <span>
-            PT PRABU PERMANA PUTRA
-        </span>
+   
     </div>
 
 </div>
@@ -276,25 +313,25 @@
 </script>
 
 <script>
-    document.addEventListener("DOMContentLoaded", function () {
+document.addEventListener("DOMContentLoaded", function () {
 
-        const password = document.getElementById("password");
-        const toggle = document.getElementById("togglePassword");
+    const password = document.getElementById("password");
+    const toggle = document.getElementById("togglePassword");
 
-        toggle.addEventListener("click", function () {
+    toggle.addEventListener("click", function () {
 
-            if (password.type === "password") {
+        if (password.type === "password") {
 
-                password.type = "text";
-                toggle.setAttribute("name", "eye-outline");
+            password.type = "text";
+            toggle.setAttribute("name", "eye-outline");
 
-            } else {
+        } else {
 
-                password.type = "password";
-                toggle.setAttribute("name", "eye-off-outline");
-            }
-        });
+            password.type = "password";
+            toggle.setAttribute("name", "eye-off-outline");
+        }
     });
+});
 </script>
 
 <script>

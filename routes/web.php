@@ -22,8 +22,9 @@ Route::get('/', function () {
 |--------------------------------------------------------------------------
 */
 
-Route::post('/proseslogin', [AuthController::class, 'proseslogin'])
-    ->name('proseslogin');
+Route::post('/proseslogin', function () {
+    return 'LOGIN TEST';
+})->name('proseslogin');
 
 /*
 |--------------------------------------------------------------------------
@@ -43,61 +44,22 @@ Route::get('/proseslogin', function () {
 
 Route::middleware(['auth:karyawan'])->group(function () {
 
-    /*
-    |--------------------------------------------------------------------------
-    | DASHBOARD
-    |--------------------------------------------------------------------------
-    */
-
     Route::get('/dashboard', [DashboardController::class, 'index']);
-
-    Route::get('/admin/dashboard', [DashboardController::class, 'admin']);
-
-    /*
-    |--------------------------------------------------------------------------
-    | LOGOUT
-    |--------------------------------------------------------------------------
-    */
-
+    
     Route::get('/logout', [AuthController::class, 'logout']);
 
-    /*
-    |--------------------------------------------------------------------------
-    | PRESENSI
-    |--------------------------------------------------------------------------
-    */
-
     Route::get('/presensi/create', [PresensiController::class, 'create']);
-
     Route::post('/presensi/store', [PresensiController::class, 'store']);
-
-    /*
-    |--------------------------------------------------------------------------
-    | LAPORAN
-    |--------------------------------------------------------------------------
-    */
 
     Route::get('/laporan', [PresensiController::class, 'laporan']);
 
-    /*
-    |--------------------------------------------------------------------------
-    | EDIT PROFILE
-    |--------------------------------------------------------------------------
-    */
-
     Route::get('/editprofile', [EditProfileController::class, 'index']);
-
-    Route::post('/editprofile/update', [EditProfileController::class, 'update']);
-
-    /*
-    |--------------------------------------------------------------------------
-    | CALENDAR
-    |--------------------------------------------------------------------------
-    */
+    Route::post('/editprofile', [EditProfileController::class, 'update']);
 
     Route::get('/calendar', function () {
         return view('presensi.calendar');
     });
+
 });
 
 /*

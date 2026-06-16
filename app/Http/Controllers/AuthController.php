@@ -9,28 +9,7 @@ class AuthController extends Controller
 {
     public function proseslogin(Request $request)
     {
-        if ($request->isMethod('get')) {
-            return redirect('/');
-        }
-
-        if (Auth::guard('karyawan')->attempt([
-            'nik' => $request->nik,
-            'password' => $request->password
-        ])) {
-
-            $request->session()->regenerate();
-
-            $user = Auth::guard('karyawan')->user();
-
-            if ($user->role == 'admin') {
-                return redirect('/admin/dashboard');
-            }
-
-            return redirect('/dashboard');
-        }
-
-        return redirect('/')
-            ->with('warning', 'NIK / Password Salah');
+        dd('LOGIN MASUK');
     }
 
     public function logout(Request $request)
