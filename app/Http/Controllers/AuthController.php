@@ -9,7 +9,20 @@ class AuthController extends Controller
 {
     public function proseslogin(Request $request)
     {
-        dd('LOGIN MASUK');
+        $credentials = [
+            'nik' => $request->nik,
+            'password' => $request->password
+        ];
+
+        if (Auth::guard('karyawan')->attempt($credentials)) {
+
+            $request->session()->regenerate();
+
+            return redirect('/dashboard');
+        }
+
+        return redirect('/')
+            ->with('warning', 'NIK atau Password Salah');
     }
 
     public function logout(Request $request)
@@ -17,13 +30,9 @@ class AuthController extends Controller
         Auth::guard('karyawan')->logout();
 
         $request->session()->invalidate();
+
         $request->session()->regenerateToken();
 
         return redirect('/');
-    }
-
-    public function proseslogout(Request $request)
-    {
-        return $this->logout($request);
     }
 }
