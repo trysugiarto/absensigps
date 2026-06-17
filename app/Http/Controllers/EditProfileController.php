@@ -33,14 +33,15 @@ class EditProfileController extends Controller
             'no_hp' => $request->no_hp,
         ];
 
-        if ($request->password != null && $request->password != '') {
+        if (!empty($request->password)) {
             $data['password'] = Hash::make($request->password);
         }
 
         if ($request->hasFile('foto')) {
-            $foto = $karyawan->nik . '.' . $request->file('foto')->getClientOriginalExtension();
 
-            $request->file('foto')->move(
+            $foto = $karyawan->nik.'.'.$request->foto->getClientOriginalExtension();
+
+            $request->foto->move(
                 public_path('uploads/karyawan'),
                 $foto
             );
@@ -50,6 +51,7 @@ class EditProfileController extends Controller
 
         Karyawan::where('nik', $karyawan->nik)->update($data);
 
-        return redirect('/editprofile')->with('success', 'Profil berhasil diperbarui');
+        return redirect('/editprofile')
+            ->with('success', 'Profil berhasil diperbarui');
     }
 }
