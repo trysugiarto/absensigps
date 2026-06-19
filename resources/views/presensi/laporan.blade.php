@@ -208,7 +208,40 @@
 
 function cekExportPDF(url)
 {
-    window.location.href = url;
+    @if($historibulanini->count() == 0)
+
+        Swal.fire({
+            icon: 'error',
+            title: 'Data tidak ditemukan',
+            text: 'Tidak ada data absensi pada bulan dan tahun yang dipilih.',
+            confirmButtonColor: '#dc3545'
+        });
+
+    @else
+
+        Swal.fire({
+            title: 'Sedang membuat PDF...',
+            text: 'Mohon tunggu sebentar',
+            allowOutsideClick: false,
+            didOpen: () => {
+                Swal.showLoading();
+            }
+        });
+
+        setTimeout(function(){
+
+            window.open(url,'_blank');
+
+            Swal.fire({
+                icon: 'success',
+                title: 'Berhasil!',
+                text: 'Export PDF berhasil',
+                confirmButtonColor: '#6C5CE7'
+            });
+
+        },1000);
+
+    @endif
 }
 
 </script>
