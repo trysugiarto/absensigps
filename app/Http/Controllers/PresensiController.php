@@ -102,18 +102,11 @@ class PresensiController extends Controller
 
         $image_parts = explode(";base64,", $image);
 
-        if (count($image_parts) < 2) {
-            return "error|Foto tidak valid";
-        }
+if (count($image_parts) < 2) {
+    return "error|Foto tidak valid";
+}
 
-        $image_base64 = base64_decode($image_parts[1]);
-
-$image_resource = imagecreatefromstring($image_base64);
-
-ob_start();
-imagejpeg($image_resource, null, 5);
-$image_base64 = ob_get_clean();
-imagedestroy($image_resource);
+$image_base64 = base64_decode($image_parts[1]);
 
 file_put_contents(
     $folderPath . $fileName,

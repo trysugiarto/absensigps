@@ -71,31 +71,7 @@ $(document).ready(function () {
     image_format: 'jpeg',
     jpeg_quality: 15
     });
-
-    function compressImage(base64, callback)
-{
-    let img = new Image();
-
-    img.onload = function()
-    {
-        let canvas = document.createElement('canvas');
-        let ctx = canvas.getContext('2d');
-
-        canvas.width = 120;
-        canvas.height = 90;
-
-        ctx.drawImage(img, 0, 0, 120, 90);
-
-        let compressed = canvas.toDataURL(
-            'image/jpeg',
-            0.05
-        );
-
-        callback(compressed);
-    };
-
-    img.src = base64;
-}
+    
     Webcam.attach('.webcam-capture');
 
     var lokasiInput = document.getElementById('lokasi');
@@ -172,66 +148,64 @@ $(document).ready(function () {
 
     Webcam.snap(function(uri){
 
-        compressImage(uri, function(compressed){
+    $.ajax({
 
-            $.ajax({
+        type: "POST",
+        url: "{{ url('/presensi/store') }}",
 
-                type: "POST",
+        data:{
+            _token: "{{ csrf_token() }}",
+            image: uri,
+            lokasi: lokasi
+        },
 
-                url: "{{ url('/presensi/store') }}",
+        success: function(respond){
 
-                data: {
-                    _token: "{{ csrf_token() }}",
-                    image: compressed,
-                    lokasi: lokasi
-                },
+            var status = respond.split("|");
 
-                success: function(respond){
+            if(status[0] == "success"){
 
-                    var status = respond.split("|");
+                Swal.fire({
+                    title: 'Berhasil!',
+                    text: status[1],
+                    icon: 'success'
+                });
 
-                    if(status[0] == "success"){
+                setTimeout(function(){
+                    window.location.href = "/dashboard";
+                },2000);
 
-                        Swal.fire({
-                            title: 'Berhasil!',
-                            text: status[1],
-                            icon: 'success'
-                        });
+            }else{
 
-                        setTimeout(function(){
-                            window.location.href = "/dashboard";
-                        },2000);
+                Swal.fire({
+                    title: 'Error!',
+                    text: status[1],
+                    icon: 'error'
+                });
 
-                    }else{
+            }
 
-                        Swal.fire({
-                            title: 'Error!',
-                            text: status[1],
-                            icon: 'error'
-                        });
+        },
 
-                    }
+        error: function(xhr){
 
-                },
+            console.log(xhr.responseText);
 
-                error: function(xhr){
-
-                    console.log(xhr.responseText);
-
-                    Swal.fire({
-                        title: 'Server Error',
-                        text: xhr.responseText,
-                        icon: 'error'
-                    });
-
-                }
-
+            Swal.fire({
+                title: 'Server Error',
+                text: xhr.responseText,
+                icon: 'error'
             });
 
-        });
+        }
 
     });
 
-});
+}); // Webcam.snap
+
+}); // click takeabsen
+
+}); // document ready
+
 </script>
 @endpush
