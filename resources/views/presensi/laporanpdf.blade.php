@@ -68,27 +68,29 @@ table{
 <table class="info">
 
     <tr>
-        <td width="15%"><b>NIK</b></td>
-        <td width="2%">:</td>
-        <td width="33%">{{ $karyawan->nik }}</td>
+    <td width="15%"><b>NIK</b></td>
+    <td width="2%">:</td>
+    <td width="33%"><b>{{ $karyawan->nik }}</b></td>
 
-        <td width="15%"><b>Jabatan</b></td>
-        <td width="2%">:</td>
-        <td>{{ $karyawan->jabatan }}</td>
-    </tr>
+    <td width="15%"><b>Jabatan</b></td>
+    <td width="2%">:</td>
+    <td><b>{{ $karyawan->jabatan }}</b></td>
+</tr>
 
-    <tr>
-        <td><b>Nama</b></td>
-        <td>:</td>
-        <td>{{ $karyawan->nama_lengkap }}</td>
+<tr>
+    <td><b>Nama</b></td>
+    <td>:</td>
+    <td><b>{{ $karyawan->nama_lengkap }}</b></td>
 
-        <td><b>Bulan</b></td>
-        <td>:</td>
-        <td>
+    <td><b>Bulan</b></td>
+    <td>:</td>
+    <td>
+        <b>
             {{ DateTime::createFromFormat('!m',$bulan)->format('F') }}
             {{ $tahun }}
-        </td>
-    </tr>
+        </b>
+    </td>
+</tr>
 
 </table>
 

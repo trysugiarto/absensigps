@@ -220,21 +220,25 @@ class PresensiController extends Controller
 |--------------------------------------------------------------------------
 */
 
-public function laporan()
+public function laporan(Request $request)
 {
     $nik = Auth::guard('karyawan')->user()->nik;
 
+    $bulan = $request->bulan ?? date('m');
+    $tahun = $request->tahun ?? date('Y');
+
     $historibulanini = DB::table('presensi')
         ->where('nik', $nik)
-        ->whereMonth('tgl_presensi', date('m'))
-        ->whereYear('tgl_presensi', date('Y'))
+        ->whereMonth('tgl_presensi', $bulan)
+        ->whereYear('tgl_presensi', $tahun)
         ->orderBy('tgl_presensi', 'desc')
         ->get();
 
-    return view(
-        'presensi.laporan',
-        compact('historibulanini')
-    );
+    return view('presensi.laporan', compact(
+        'historibulanini',
+        'bulan',
+        'tahun'
+    ));
 }
 
 public function exportpdf(Request $request)
