@@ -36,7 +36,7 @@
 
 .profile-info h4{
     margin:0;
-    font-size:20px;
+    font-size:22px;
     font-weight:700;
     color:#111827;
 }
@@ -44,7 +44,7 @@
 .profile-info small{
     color:#6b7280;
     display:block;
-    font-size:18px;
+    font-size:16px;
     font-weight:600;
 }
 
@@ -62,7 +62,7 @@
 }
 
 .tanggal{
-    font-size:16px;
+    font-size:18px;
     color:#6b7280;
     margin-bottom:11px;   /* jarak ke jam */
     font-weight:500;
@@ -144,7 +144,7 @@
 .absen-text p{
     margin:0;
     color:#fff;
-    font-size:14px;
+    font-size:13px;
 }
 
 /* =========================
@@ -282,7 +282,7 @@
     <style>
 .jadwal{
     color:#374151;
-    font-size:14px;
+    font-size:18px;
     display:flex;
     align-items:center;
     justify-content:center;
