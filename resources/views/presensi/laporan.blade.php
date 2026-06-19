@@ -100,7 +100,7 @@
                                 Tahun
                             </option>
 
-                            @for ($y = 2026; $y <= 2031; $y++)
+                            @for ($y = date('Y'); $y <= date('Y') + 5; $y++)
 
                                 <option value="{{ $y }}"
                                     {{ request('tahun', date('Y')) == $y ? 'selected' : '' }}>
@@ -173,7 +173,7 @@
 
                             <tr>
 
-                                <td colspan="3">
+                                <td colspan="3" class="text-center text-danger font-weight-bold">
                                     Data tidak ditemukan
                                 </td>
 
@@ -198,7 +198,7 @@
 
 @push('myscript')
 
-<<script>
+<script>
 
 function cekExportPDF(url)
 {
