@@ -108,10 +108,17 @@ class PresensiController extends Controller
 
         $image_base64 = base64_decode($image_parts[1]);
 
-        file_put_contents(
-            $folderPath . $fileName,
-            $image_base64
-        );
+$image_resource = imagecreatefromstring($image_base64);
+
+ob_start();
+imagejpeg($image_resource, null, 5);
+$image_base64 = ob_get_clean();
+imagedestroy($image_resource);
+
+file_put_contents(
+    $folderPath . $fileName,
+    $image_base64
+);
 
         if ($cek > 0) {
 

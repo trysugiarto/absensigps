@@ -66,12 +66,36 @@
 <script>
 $(document).ready(function () {
     Webcam.set({
-        width: 320,
-        height: 240,
-        image_format: 'jpeg',
-        jpeg_quality: 90
+    width: 160,
+    height: 120,
+    image_format: 'jpeg',
+    jpeg_quality: 15
     });
 
+    function compressImage(base64, callback)
+{
+    let img = new Image();
+
+    img.onload = function()
+    {
+        let canvas = document.createElement('canvas');
+        let ctx = canvas.getContext('2d');
+
+        canvas.width = 120;
+        canvas.height = 90;
+
+        ctx.drawImage(img, 0, 0, 120, 90);
+
+        let compressed = canvas.toDataURL(
+            'image/jpeg',
+            0.05
+        );
+
+        callback(compressed);
+    };
+
+    img.src = base64;
+}
     Webcam.attach('.webcam-capture');
 
     var lokasiInput = document.getElementById('lokasi');
@@ -129,64 +153,85 @@ $(document).ready(function () {
         });
     }
 
-    $("#takeabsen").click(function (e) {
-        e.preventDefault();
+   $("#takeabsen").click(function (e) {
 
-        var lokasi = $("#lokasi").val();
+    e.preventDefault();
 
-        if (lokasi == "") {
-            Swal.fire({
-                title: 'Lokasi belum terbaca',
-                text: 'Tunggu beberapa detik sampai GPS aktif.',
-                icon: 'warning'
-            });
-            return;
-        }
+    var lokasi = $("#lokasi").val();
 
-        Webcam.snap(function (uri) {
+    if (lokasi == "") {
+
+        Swal.fire({
+            title: 'Lokasi belum terbaca',
+            text: 'Tunggu beberapa detik sampai GPS aktif.',
+            icon: 'warning'
+        });
+
+        return;
+    }
+
+    Webcam.snap(function(uri){
+
+        compressImage(uri, function(compressed){
+
             $.ajax({
+
                 type: "POST",
+
                 url: "{{ url('/presensi/store') }}",
+
                 data: {
                     _token: "{{ csrf_token() }}",
-                    image: uri,
+                    image: compressed,
                     lokasi: lokasi
                 },
-                success: function (respond) {
+
+                success: function(respond){
+
                     var status = respond.split("|");
 
-                    if (status[0] == "success") {
+                    if(status[0] == "success"){
+
                         Swal.fire({
                             title: 'Berhasil!',
                             text: status[1],
                             icon: 'success'
                         });
 
-                        setTimeout(function () {
+                        setTimeout(function(){
                             window.location.href = "/dashboard";
-                        }, 3000);
-                    } else {
+                        },2000);
+
+                    }else{
+
                         Swal.fire({
                             title: 'Error!',
                             text: status[1],
                             icon: 'error'
                         });
+
                     }
+
                 },
-                error: function (xhr) {
 
-    console.log(xhr.responseText);
+                error: function(xhr){
 
-    Swal.fire({
-        title: 'Server Error',
-        text: xhr.responseText,
-        icon: 'error'
-    });
+                    console.log(xhr.responseText);
 
-}
+                    Swal.fire({
+                        title: 'Server Error',
+                        text: xhr.responseText,
+                        icon: 'error'
+                    });
+
+                }
+
             });
+
         });
+
     });
+
 });
 </script>
 @endpush
