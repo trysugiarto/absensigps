@@ -36,10 +36,9 @@
             </div>
         @endif
 
-        <form action="/editprofile"
+        <form action="/presensi/{{ $karyawan->nik }}/updateprofile"
               method="POST"
               enctype="multipart/form-data">
-
             @csrf
 
             <!-- Nama -->
@@ -79,16 +78,12 @@
 
             <!-- Upload Foto -->
             <div class="custom-file-upload" id="fileUpload1">
-                <input type="file"
-                       name="foto"
-                       id="fileuploadInput"
-                       accept=".png, .jpg, .jpeg">
-
+                <input type="file" name="foto" id="fileuploadInput" accept=".png, .jpg, .jpeg">
                 <label for="fileuploadInput">
                     <span>
                         <strong>
-                            <ion-icon name="cloud-upload-outline"></ion-icon>
-                            <i>Tap to Upload</i>
+                            <ion-icon name="cloud-upload-outline" role="img" class="md hydrated" aria-label="cloud upload outline"></ion-icon>
+                        <i>Tap to Upload</i>
                         </strong>
                     </span>
                 </label>

@@ -2,28 +2,22 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
-use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\PresensiController;
-use App\Http\Controllers\EditProfileController;
 
 Route::get('/', function () {
     return view('auth.login');
-})->name('login');
+});
 
 Route::post('/proseslogin', [
     AuthController::class,
     'proseslogin'
 ])->name('proseslogin');
 
-Route::get('/proseslogin', function () {
-    return redirect('/');
-});
-
 Route::middleware(['auth:karyawan'])->group(function () {
 
     Route::get('/dashboard', [
-        DashboardController::class,
-        'index'
+        PresensiController::class,
+        'dashboard'
     ]);
 
     Route::get('/logout', [
@@ -52,13 +46,13 @@ Route::middleware(['auth:karyawan'])->group(function () {
     ]);
 
     Route::get('/editprofile', [
-        EditProfileController::class,
-        'index'
+        PresensiController::class,
+        'editprofile'
     ]);
 
-    Route::post('/editprofile', [
-        EditProfileController::class,
-        'update'
+    Route::post('/presensi/{nik}/updateprofile', [
+        PresensiController::class,
+        'updateprofile'
     ]);
 
     Route::get('/calendar', function () {

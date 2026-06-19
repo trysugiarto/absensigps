@@ -76,8 +76,8 @@ $(document).ready(function () {
 
     var lokasiInput = document.getElementById('lokasi');
 
-    var kantor_lat = -3.759550715621518;
-    var kantor_long = 102.2727694796255;
+    var kantor_lat = -3.821245433284194;
+    var kantor_long = 102.29775872243866;
     var radiuskantor = {{ $radiuskantor }};
 
     var map = L.map('map').setView([kantor_lat, kantor_long], 16);
@@ -174,14 +174,16 @@ $(document).ready(function () {
                     }
                 },
                 error: function (xhr) {
-                    console.log(xhr.responseText);
 
-                    Swal.fire({
-                        title: 'Server Error',
-                        text: 'Terjadi kesalahan pada server.',
-                        icon: 'error'
-                    });
-                }
+    console.log(xhr.responseText);
+
+    Swal.fire({
+        title: 'Server Error',
+        text: xhr.responseText,
+        icon: 'error'
+    });
+
+}
             });
         });
     });

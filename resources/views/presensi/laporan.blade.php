@@ -198,46 +198,11 @@
 
 @push('myscript')
 
-<script>
+<<script>
 
-function cekExportPDF(url){
-
-    let hariIni = new Date().getDate();
-
-    if(hariIni >= 1 && hariIni <= 7){
-
-        Swal.fire({
-
-            icon:'success',
-
-            title:'Berhasil!',
-
-            text:'Segera Berikan Ke Pengawas',
-
-            confirmButtonText:'OK'
-
-        }).then(() => {
-
-            window.location.href = url;
-
-        });
-
-    }else{
-
-        Swal.fire({
-
-            icon:'error',
-
-            title:'Error!',
-
-            text:'Laporan Di Tutup',
-
-            confirmButtonText:'OK'
-
-        });
-
-    }
-
+function cekExportPDF(url)
+{
+    window.location.href = url;
 }
 
 </script>
