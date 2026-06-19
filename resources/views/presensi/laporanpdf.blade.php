@@ -53,6 +53,12 @@ table{
     font-weight:bold;
 }
 
+.history-scroll table tbody tr{
+    height:26px;
+}
+
+
+
 </style>
 
 </head>

@@ -22,24 +22,30 @@
 
 <style>
 
-    .history-scroll{
-        height:500px;
-        overflow-y:auto;
-        overflow-x:hidden;
-        margin-top:15px;
-        padding-bottom:10px;
-    }
-
     .history-scroll table{
-        margin-bottom:0;
-    }
+    margin-bottom:0;
+    font-size:14px;
+}
 
-    .history-scroll thead th{
-        position:sticky;
-        top:0;
-        background:#fff;
-        z-index:10;
-    }
+.history-scroll table th,
+.history-scroll table td{
+    padding:3px !important;
+    line-height:1 !important;
+    vertical-align:middle;
+}
+
+.history-scroll tbody tr{
+    height:32px !important;
+}
+
+.history-scroll .table{
+    margin-bottom:0;
+}
+
+.history-scroll .table td{
+    padding-top:2px !important;
+    padding-bottom:2px !important;
+}
 
 </style>
 
@@ -173,7 +179,7 @@
 
                             <tr>
 
-                                <td colspan="3" class="text-center text-danger font-weight-bold">
+                                <td colspan="3" class="text-center text-danger">
                                     Data tidak ditemukan
                                 </td>
 

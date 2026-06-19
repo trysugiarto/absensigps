@@ -55,26 +55,43 @@
 .clock-card{
     background:#fff;
     margin:15px;
-    padding:20px;
+    padding:20px 20px;
     border-radius:20px;
     text-align:center;
     box-shadow:0 4px 15px rgba(0,0,0,.1);
 }
 
 .tanggal{
-    font-size:14px;
+    font-size:16px;
     color:#6b7280;
+    margin-bottom:11px;   /* jarak ke jam */
+    font-weight:500;
 }
 
 .jam{
-    font-size:50px;
-    font-weight:bold;
-    color:#2563eb;
-    margin-top:8px;
+    font-size:60px;
+    font-weight:700;
+    color:#34B015;
+    line-height:1;
+    margin-bottom:12px;   /* jarak ke jadwal */
 }
 
 .jadwal{
-    color:#374151;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    font-size:18px;
+    font-weight:700;
+    color:#111827;
+}
+
+.jadwal ion-icon{
+    font-size:20px;
+    color:#fff;
+    background:#2563eb;
+    padding:8px;
+    border-radius:50%;
 }
 
 /* =========================
@@ -193,10 +210,12 @@
 
 .history-item{
     display:flex;
-    justify-content:space-between;
     align-items:center;
-    padding:12px;
-    border-bottom:1px solid #eee;
+    justify-content:space-between;
+    padding:5px 10px;
+    border-bottom:1px solid #e5e5e5;
+    margin:0;
+    min-height:40px;
 }
 
 .history-item:last-child{
@@ -204,7 +223,7 @@
 }
 
 .history-date{
-    font-size:14px;
+    font-size:12px;
     color:#111827;
     font-weight:600;
 }
@@ -213,7 +232,7 @@
     padding:6px 10px;
     border-radius:20px;
     color:#fff;
-    font-size:12px;
+    font-size:11px;
 }
 
 .badge-success{
