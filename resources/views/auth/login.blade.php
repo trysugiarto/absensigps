@@ -152,9 +152,9 @@
 
     <div class="login-header">
 
-        <img src="{{ asset('assets/img/login/fingerlocation.png') }}"
-             class="login-logo"
-             alt="Logo">
+        <img src="{{ asset('tabler/dist/img/fingerloc.svg') }}"
+     class="login-logo"
+     alt="Logo">
 
         <h1 class="login-title">E-Absensi</h1>
 

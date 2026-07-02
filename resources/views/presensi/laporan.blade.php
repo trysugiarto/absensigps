@@ -22,7 +22,7 @@
 
 <style>
 
-    .history-scroll table{
+.history-scroll table{
     margin-bottom:0;
     font-size:14px;
 }
@@ -59,8 +59,24 @@
                 Laporan Absensi
             </h3>
 
-            <!-- FORM FILTER -->
+            @php
+                $bulanIndonesia = [
+                    '01' => 'Januari',
+                    '02' => 'Februari',
+                    '03' => 'Maret',
+                    '04' => 'April',
+                    '05' => 'Mei',
+                    '06' => 'Juni',
+                    '07' => 'Juli',
+                    '08' => 'Agustus',
+                    '09' => 'September',
+                    '10' => 'Oktober',
+                    '11' => 'November',
+                    '12' => 'Desember'
+                ];
+            @endphp
 
+            <!-- FILTER -->
             <form method="GET"
                   action="{{ url('/laporan') }}"
                   id="formLaporan">
@@ -68,51 +84,37 @@
                 <div class="row">
 
                     <!-- BULAN -->
-
                     <div class="col-6">
 
                         <select name="bulan"
                                 class="form-control"
                                 onchange="document.getElementById('formLaporan').submit()">
 
-                            <option value="">
-                                Bulan
-                            </option>
+                            @foreach($bulanIndonesia as $key => $value)
 
-                            @for ($i = 1; $i <= 12; $i++)
-
-                                <option value="{{ sprintf('%02d', $i) }}"
-                                    {{ request('bulan', date('m')) == sprintf('%02d', $i) ? 'selected' : '' }}>
-
-                                    {{ date('F', mktime(0,0,0,$i,1)) }}
-
+                                <option value="{{ $key }}"
+                                    {{ request('bulan', date('m')) == $key ? 'selected' : '' }}>
+                                    {{ $value }}
                                 </option>
 
-                            @endfor
+                            @endforeach
 
                         </select>
 
                     </div>
 
                     <!-- TAHUN -->
-
                     <div class="col-6">
 
                         <select name="tahun"
                                 class="form-control"
                                 onchange="document.getElementById('formLaporan').submit()">
 
-                            <option value="">
-                                Tahun
-                            </option>
-
-                            @for ($y = date('Y'); $y <= date('Y') + 5; $y++)
+                            @for($y = 2026; $y <= 2126; $y++)
 
                                 <option value="{{ $y }}"
                                     {{ request('tahun', date('Y')) == $y ? 'selected' : '' }}>
-
                                     {{ $y }}
-
                                 </option>
 
                             @endfor
@@ -125,8 +127,7 @@
 
             </form>
 
-            <!-- BUTTON EXPORT PDF -->
-
+            <!-- EXPORT PDF -->
             <a href="javascript:void(0)"
                onclick="cekExportPDF('{{ url('/laporan/exportpdf?bulan='.request('bulan', date('m')).'&tahun='.request('tahun', date('Y'))) }}')"
                class="btn btn-danger btn-block mb-2 mt-2">
@@ -137,8 +138,7 @@
 
             </a>
 
-            <!-- TABLE -->
-
+            <!-- HISTORY -->
             <div class="history-scroll">
 
                 <table class="table table-bordered text-center">
@@ -146,11 +146,9 @@
                     <thead>
 
                         <tr>
-
                             <th>Tanggal</th>
                             <th>Masuk</th>
                             <th>Pulang</th>
-
                         </tr>
 
                     </thead>
@@ -200,7 +198,6 @@
 </div>
 
 @endsection
-
 
 @push('myscript')
 

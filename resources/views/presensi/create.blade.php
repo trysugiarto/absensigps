@@ -76,9 +76,9 @@ $(document).ready(function () {
 
     var lokasiInput = document.getElementById('lokasi');
 
-    var kantor_lat = -3.821245433284194;
-    var kantor_long = 102.29775872243866;
-    var radiuskantor = {{ $radiuskantor }};
+    var kantor_lat = {{ $kantor_lat }};
+var kantor_long = {{ $kantor_long }};
+var radiuskantor = {{ $radiuskantor }};
 
     var map = L.map('map').setView([kantor_lat, kantor_long], 16);
 

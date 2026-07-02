@@ -53,11 +53,9 @@ table{
     font-weight:bold;
 }
 
-.history-scroll table tbody tr{
-    height:26px;
+img{
+    border-radius:4px;
 }
-
-
 
 </style>
 
@@ -74,29 +72,29 @@ table{
 <table class="info">
 
     <tr>
-    <td width="15%"><b>NIK</b></td>
-    <td width="2%">:</td>
-    <td width="33%"><b>{{ $karyawan->nik }}</b></td>
+        <td width="15%"><b>NIK</b></td>
+        <td width="2%">:</td>
+        <td width="33%"><b>{{ $karyawan->nik }}</b></td>
 
-    <td width="15%"><b>Jabatan</b></td>
-    <td width="2%">:</td>
-    <td><b>{{ $karyawan->jabatan }}</b></td>
-</tr>
+        <td width="15%"><b>Jabatan</b></td>
+        <td width="2%">:</td>
+        <td><b>{{ $karyawan->nama_jabatan ?? '-' }}</b></td>
+    </tr>
 
-<tr>
-    <td><b>Nama</b></td>
-    <td>:</td>
-    <td><b>{{ $karyawan->nama_lengkap }}</b></td>
+    <tr>
+        <td><b>Nama</b></td>
+        <td>:</td>
+        <td><b>{{ $karyawan->nama_lengkap }}</b></td>
 
-    <td><b>Bulan</b></td>
-    <td>:</td>
-    <td>
-        <b>
-            {{ DateTime::createFromFormat('!m',$bulan)->format('F') }}
-            {{ $tahun }}
-        </b>
-    </td>
-</tr>
+        <td><b>Bulan</b></td>
+        <td>:</td>
+        <td>
+            <b>
+                {{ DateTime::createFromFormat('!m',$bulan)->format('F') }}
+                {{ $tahun }}
+            </b>
+        </td>
+    </tr>
 
 </table>
 
@@ -108,59 +106,175 @@ table{
             <th>Jam Masuk</th>
             <th>Lokasi Masuk</th>
             <th>Foto Masuk</th>
-            <th>Ket. Masuk</th>
+            <th>Status</th>
             <th>Jam Pulang</th>
             <th>Lokasi Pulang</th>
             <th>Foto Pulang</th>
-            <th>Ket. Pulang</th>
+            <th>Lembur</th>
         </tr>
     </thead>
 
     <tbody>
 
-    @foreach($historibulanini as $d)
+@foreach($historibulanini as $d)
 
-        <tr>
+@php
 
-            <td>
-                {{ \Carbon\Carbon::parse($d->tgl_presensi)->translatedFormat('l, d-m-Y') }}
-            </td>
+$status = 'HADIR';
 
-            <td>{{ $d->jam_in }}</td>
+/*
+|--------------------------------------------------------------------------
+| PRIORITAS 1 : IZIN / SAKIT / CUTI
+|--------------------------------------------------------------------------
+*/
 
-            <td>{{ $d->lokasi_in }}</td>
+if (!empty($d->status_izin)) {
 
-            <td>
+    switch (strtolower($d->status_izin)) {
 
-                @if(!empty($d->foto_in))
-                    <img src="{{ public_path('storage/uploads/absensi/'.$d->foto_in) }}"
-                         width="40">
-                @endif
+        case 'i':
+        case 'izin':
+            $status = 'IZIN';
+            break;
 
-            </td>
+        case 's':
+        case 'sakit':
+            $status = 'SAKIT';
+            break;
 
-            <td>{{ $d->keterangan_in ?? '-' }}</td>
+        case 'c':
+        case 'cuti':
+            $status = 'CUTI';
+            break;
 
-            <td>{{ $d->jam_out ?? '-' }}</td>
+        default:
+            $status = strtoupper($d->status_izin);
+            break;
+    }
+}
 
-            <td>{{ $d->lokasi_out ?? '-' }}</td>
+/*
+|--------------------------------------------------------------------------
+| PRIORITAS 2 : BELUM ABSEN
+|--------------------------------------------------------------------------
+*/
 
-            <td>
+elseif (empty($d->jam_in)) {
 
-                @if(!empty($d->foto_out))
-                    <img src="{{ public_path('storage/uploads/absensi/'.$d->foto_out) }}"
-                         width="40">
-                @endif
+    $status = 'BELUM ABSEN';
+}
 
-            </td>
+/*
+|--------------------------------------------------------------------------
+| PRIORITAS 3 : TERLAMBAT
+|--------------------------------------------------------------------------
+*/
 
-            <td>{{ $d->keterangan ?? '-' }}</td>
+elseif (
+    !empty($d->keterangan_in) &&
+    strtolower($d->keterangan_in) == 'terlambat'
+) {
 
-        </tr>
+    $status = 'TERLAMBAT';
+}
 
-    @endforeach
+/*
+|--------------------------------------------------------------------------
+| PRIORITAS 4 : HADIR
+|--------------------------------------------------------------------------
+*/
 
-    </tbody>
+else {
+
+    $status = 'HADIR';
+}
+
+@endphp
+
+<tr>
+
+    <td>
+        {{ \Carbon\Carbon::parse($d->tgl_presensi)
+            ->translatedFormat('l, d-m-Y') }}
+    </td>
+
+    <td>
+        {{ $d->jam_in ?? 'BELUM ABSEN' }}
+    </td>
+
+    <td>
+        {{ $d->lokasi_in ?? '-' }}
+    </td>
+
+    <td>
+
+        @if(
+            !empty($d->foto_in) &&
+            file_exists(
+                public_path(
+                    'storage/uploads/absensi/'.$d->foto_in
+                )
+            )
+        )
+
+            <img
+                src="{{ public_path('storage/uploads/absensi/'.$d->foto_in) }}"
+                width="45"
+                height="35">
+
+        @else
+
+            -
+
+        @endif
+
+    </td>
+
+    <td>
+        <b>{{ $status }}</b>
+    </td>
+
+    <td>
+        {{ $d->jam_out ?? 'BELUM ABSEN' }}
+    </td>
+
+    <td>
+        {{ $d->lokasi_out ?? '-' }}
+    </td>
+
+    <td>
+
+        @if(
+            !empty($d->foto_out) &&
+            file_exists(
+                public_path(
+                    'storage/uploads/absensi/'.$d->foto_out
+                )
+            )
+        )
+
+            <img
+                src="{{ public_path('storage/uploads/absensi/'.$d->foto_out) }}"
+                width="45"
+                height="35">
+
+        @else
+
+            -
+
+        @endif
+
+    </td>
+
+    <td>
+        {{ $d->jumlah_jam ? $d->jumlah_jam.' Jam' : '-' }}
+    </td>
+
+</tr>
+
+@endforeach
+
+</tbody>
 
 </table>
 

@@ -8,16 +8,23 @@ use Illuminate\Support\Facades\Auth;
 
 class RedirectIfAuthenticated
 {
-    /**
-     * Handle an incoming request.
-     */
     public function handle(Request $request, Closure $next, ...$guards)
     {
         $guards = empty($guards) ? [null] : $guards;
 
         foreach ($guards as $guard) {
+
             if (Auth::guard($guard)->check()) {
-                return redirect('/dashboard');
+
+                if ($guard == 'admin') {
+                    return redirect('/dashboardadmin');
+                }
+
+                if ($guard == 'karyawan') {
+                    return redirect('/dashboard');
+                }
+
+                return redirect('/');
             }
         }
 

@@ -8,10 +8,10 @@
         </div>
     </a>
 
-    <a href="{{ url('/calendar') }}" class="item {{ request()->is('calendar') ? 'active' : '' }}">
+    <a href="{{ url('/alternatif') }}" class="item {{ request()->is('alternatif') ? 'active' : '' }}">
         <div class="col">
-            <ion-icon name="calendar-outline"></ion-icon>
-            <strong>Calendar</strong>
+            <ion-icon name="folder-outline"></ion-icon>
+            <strong>Alternatif</strong>
         </div>
     </a>
 
